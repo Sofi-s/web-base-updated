@@ -98,11 +98,6 @@ export class Api {
             }
 
             return (await response.json()) as T;
-        
-
-            /**
-             * Здесь необходимо дописать логику базового метода для выполнения запросов
-             */
         } 
 
     getPosts(): Promise<PostDTO[]> {
@@ -114,11 +109,7 @@ export class Api {
     };
 
     createPost(post: PostDTO): Promise<{id: number}> {
-        return this.baseFetch<{ id: number }>('posts', 'POST', {
-            userId: post.userId,
-            title: post.title,
-            body: post.body,
-    }); }
+    return this.baseFetch<{ id: number }>('posts', 'POST', { ...post });}
 
     getComments(): Promise<CommentDTO[]> {
       return this.baseFetch<CommentDTO[]>('comments');
