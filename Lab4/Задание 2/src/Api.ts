@@ -56,6 +56,9 @@ export class Api {
         this.basePath = "https://jsonplaceholder.typicode.com/";
     }
 
+    getUserById(userId: number): Promise<UserDTO> {
+    return this.baseFetch<UserDTO>(`users/${userId}`);
+    }
     /**
      * 
      * Базовый и минимально достаточный метод для выполнения запросов к Api 
