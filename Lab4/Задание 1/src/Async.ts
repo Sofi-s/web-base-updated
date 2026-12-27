@@ -20,14 +20,12 @@ export function getData(): Promise<number[]> {
 Исправьте функцию catchException так, чтобы блок try/catch обрабатывал
 завершенный с ошибкой Promise и возвращал текст ошибки.
  */
-export async function catchException(): Promise<string> {
+export async function catchException(): Promise<string| undefined> {
     try {
          await Promise.reject(new Error('my error'));
-         return '';
     } catch (err) {
         if (err instanceof Error) {
             return err.message;
         }
-        return String(err);
     }
-}
+}   
